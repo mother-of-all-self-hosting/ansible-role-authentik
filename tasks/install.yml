@@ -114,6 +114,9 @@
       dest: "{{ devture_systemd_docker_base_systemd_path }}/{{ authentik_worker_identifier }}.service"
   register: authentik_systemd_services_result
 
+- name: Determine whether authentik container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether authentik needs a restart
   ansible.builtin.set_fact:
     authentik_restart_necessary: >-
@@ -122,4 +125,5 @@
         or authentik_systemd_services_result.changed | default(false)
         or authentik_container_image_pull_result_ansible_module.changed | default(false)
         or authentik_container_image_pull_result_command.changed | default(false)
+        or authentik_container_stale | bool
       }}
