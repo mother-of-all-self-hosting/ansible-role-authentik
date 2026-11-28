@@ -39,6 +39,9 @@ authentik_container_image_registry_prefix_upstream_default: ghcr.io/
 
 authentik_container_network: "{{ authentik_identifier }}"
 
+# Control if the container network is deleted on uninstalling.
+authentik_container_network_deletion_enabled: true
+
 # Specify database configuration
 authentik_database_hostname: ""
 authentik_database_port: 5432
