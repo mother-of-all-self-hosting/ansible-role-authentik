@@ -14,7 +14,7 @@
 
 - name: Inspect authentik container
   ansible.builtin.command:
-    cmd: "{{ devture_systemd_docker_base_host_command_docker }} inspect --type=container {{ authentik_identifier }}"
+    cmd: "{{ devture_systemd_docker_base_host_command_docker }} inspect --type=container {{ authentik_server_identifier }}"
   register: authentik_container_staleness_container_inspect_result
   changed_when: false
   failed_when: false
@@ -59,7 +59,7 @@
       loop:
         - "{{ authentik_base_path }}/env"
         - "{{ authentik_base_path }}/labels"
-        - "{{ devture_systemd_docker_base_systemd_path }}/{{ authentik_identifier }}.service"
+        - "{{ devture_systemd_docker_base_systemd_path }}/{{ authentik_server_identifier }}.service"
 
 - name: Determine whether authentik container is stale
   ansible.builtin.set_fact:
