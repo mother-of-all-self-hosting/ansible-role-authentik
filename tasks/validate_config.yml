@@ -57,6 +57,13 @@
     - authentik_database_password
     - authentik_environment_variables_authentik_secret_key
 
+- name: Fail if authentik architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ authentik_architecture }}`) which is not currently supported.
+      This authentik role also does not support self-building yet, so it's not possible to make use of it.
+  when: "authentik_architecture not in ['amd64', 'arm64']"
+
 - name: Fail if SMTP settings are missing (and SMTP is enabled by setting host)
   ansible.builtin.fail:
     msg: >-
