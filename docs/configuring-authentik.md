@@ -31,7 +31,7 @@ See the project's [documentation](https://docs.goauthentik.io/) to learn what au
 
 ## Prerequisites
 
-To run a authentik instance it is necessary to prepare a [Postgres](https://www.postgresql.org/) database server.
+To run an authentik instance it is necessary to prepare a [Postgres](https://www.postgresql.org/) database server.
 
 If you are looking for an Ansible role for Postgres, you can check out [ansible-role-postgres](https://github.com/mother-of-all-self-hosting/ansible-role-postgres) maintained by the [Mother-of-All-Self-Hosting (MASH)](https://github.com/mother-of-all-self-hosting) team.
 
