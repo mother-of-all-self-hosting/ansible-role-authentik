@@ -35,6 +35,8 @@
     - { "old": "authentik_metrics_container_labels_traefik_tls", "new": "authentik_container_labels_traefik_metrics_tls" }
     - { "old": "authentik_metrics_container_labels_traefik_tls_certResolver", "new": "authentik_container_labels_traefik_metrics_tls_certResolver" }
     - { "old": "authentik_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "authentik_http_header_xss_protection", "new": "<removed> (deprecated; use authentik_http_header_content_security_policy instead)" }
+    - { "old": "authentik_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: (Deprecation) Catch and report renamed settings
   ansible.builtin.fail:
