@@ -34,6 +34,9 @@ ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
       --mount type=bind,src={{ authentik_certs_path }},dst=/certs \
       --mount type=bind,src={{ authentik_data_path }},dst=/data \
       --mount type=bind,src={{ authentik_custom_templates_path }},dst=/templates \
+      {% for volume in authentik_container_additional_volumes %}
+      --mount type={{ volume.type | default('bind' if '/' in volume.src else 'volume') }},src={{ volume.src }},dst={{ volume.dst }}{{ (',' + volume.options) if volume.options | default('') else '' }} \
+      {% endfor %}
       --tmpfs=/tmp:rw,noexec,nosuid,size={{ authentik_container_tmpfs_tmp_size }} \
       {% for arg in authentik_container_extra_arguments %}
       {{ arg }} \
