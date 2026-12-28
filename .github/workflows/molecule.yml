@@ -69,12 +69,6 @@ jobs:
         working-directory: authentik
         run: pip install -r molecule/requirements.txt
 
-      - name: Cache Ansible collections
-        uses: actions/cache@v6.1.0
-        with:
-          path: ~/.ansible/collections
-          key: ansible-collections-${{ hashFiles('authentik/molecule/*/requirements.yml') }}
-
       # The runner ships AppArmor profiles for individual programs (wg-quick, mosquitto, ...),
       # which attach by path.
       # Docker inside the Molecule instance cannot confine its containers with AppArmor,
