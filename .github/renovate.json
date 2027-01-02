@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "github>mother-of-all-self-hosting/renovate-config#v1.4.0"
+    "github>mother-of-all-self-hosting/renovate-config#v1.5.0"
   ]
 }
